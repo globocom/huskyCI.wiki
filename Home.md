@@ -8,6 +8,7 @@
 
 * [Routes](api-routes)
 * [Environment variables](api-env-var)
+* [How add new default security tests](how-add-new-security-tests)
 
 ## CLI
 
