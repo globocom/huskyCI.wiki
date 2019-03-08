@@ -1,6 +1,29 @@
-# huskyCI Wiki 
+# Welcome to the huskyCI wiki!
 
-To do 
+* [HuskyCI Architecture](architecture)
+* [Entities - data model](entities-data-model)
+
+## API
+
+* [Routes](api-routes)
+* [Environment variables](api-env-var)
+
+## CLI
+
+* [Routes](api-routes)
+* [Installation](cli-install)
+
+## WORKER
+
+* [Installation](worker-install)
+
+## UI
+
+* [How to run UI](ui-how-to-run)
+
+## Development
+
+* [Prepare environment to code HuskyCI](dev-prepare-env)
 
 
 
