@@ -2,6 +2,7 @@
 
 * [HuskyCI Architecture](architecture)
 * [Entities - data model](entities-data-model)
+* [How HuskyCI works](how-works)
 
 ## API
 
