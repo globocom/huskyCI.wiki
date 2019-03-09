@@ -1,0 +1,26 @@
+# Environment variables
+
+***
+- For logging:
+
+* **HUSKYCI_GRAYLOG_ADDR** or **GELF_GRAYLOG_SERVER**: Address for graylog server (example: 192.0.2.10:12001)
+* **HUSKYCI_GRAYLOG_PROTO**: Protocol used to send events to graylog (`tcp` or `udp`)
+* **HUSKYCI_APP_NAME** or **GELF_APP_NAME**: App name used for logging
+* **HUSKYCI_TAGS** or **GELF_TAGS**: Tags sent on GELF
+* **HUSKYCI_DEV**: When this env-var is true, log is printed at stdout and not sent to graylog server(default is true)
+
+***
+- For database:
+
+* **MONGO_HOST**: Host to API connect
+* **MONGO_DATABASE_NAME**: Database name
+* **MONGO_DATABASE_USERNAME**: Username used to authenticate at database
+* **MONGO_DATABASE_PASSWORD**: Password used to authenticate at database
+
+***
+- For cluster:
+
+* **DOCKER_HOSTS_LIST**: Comma-separated list of hosts with docker API exposed to huskCI API
+* **DOCKER_HOSTS_CERT**: Path to certificate file (default: cert.pem)
+* **DOCKER_HOSTS_KEY**: Path to private key associated to certificate (default: key.pem)
+
