@@ -13,6 +13,8 @@
 - For database:
 
 * **MONGO_HOST**: Host to API connect
+* **MONGO_PORT**: Database port (default 27017)
+* **MONGO_TIMEOUT**: Database connection timeout (default 60s)
 * **MONGO_DATABASE_NAME**: Database name
 * **MONGO_DATABASE_USERNAME**: Username used to authenticate at database
 * **MONGO_DATABASE_PASSWORD**: Password used to authenticate at database
@@ -21,6 +23,16 @@
 - For cluster:
 
 * **DOCKER_HOSTS_LIST**: Comma-separated list of hosts with docker API exposed to huskCI API
+* **DOCKER_API_PORT**: Port used to connect to API at docker hosts (default 2376)
 * **DOCKER_HOSTS_CERT**: Path to certificate file (default: cert.pem)
 * **DOCKER_HOSTS_KEY**: Path to private key associated to certificate (default: key.pem)
+* **DOCKER_CERT_PATH**: Path with certificates
+* **DOCKER_TLS_VERIFY**: Boolean to verify TLS certificates at docker hosts
 
+***
+- For app run:
+* **HUSKY_API_PORT**: App port used to listen requests (default 9999)
+
+***
+- For repositories:
+* **GIT_PRIVATE_SSH_KEY**: Private key used to clone authenticated git repositories
