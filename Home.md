@@ -1,18 +1,18 @@
 # Welcome to the huskyCI wiki!
 
-* [HuskyCI Architecture](architecture)
-* [Entities - data model](entities-data-model)
-* [How HuskyCI works](how-works)
+* [huskyCI Architecture](architecture)
+* [Entities: Data Model](entities-data-model)
+* [How does huskyCI work?](how-works)
 
 ## API
 
 * [Routes](api-routes)
 * [Environment variables](api-env-var)
-* [How add new default security tests](how-add-new-security-tests)
+* [How can I add new security tests?](how-add-new-security-tests)
 
 ## CLI
 
-* [Routes](api-routes)
+* [Routes](cli-routes)
 * [Installation](cli-install)
 
 ## WORKER
@@ -21,11 +21,11 @@
 
 ## UI
 
-* [How to run UI](ui-how-to-run)
+* [How to run UI?](ui-how-to-run)
 
 ## Development
 
-* [Prepare environment to code HuskyCI](dev-prepare-env)
+* [Preparing environment to code huskyCI](dev-prepare-env)
 
 
 
