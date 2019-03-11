@@ -1,8 +1,8 @@
 # Welcome to the huskyCI wiki!
 
-* [huskyCI Architecture](architecture)
+* [huskyCI Architecture](huskyCI-Architecture)
 * [Entities: Data Model](entities-data-model)
-* [How does huskyCI work?](how-works)
+* [How does huskyCI work?](How-does-huskyCI-work)
 
 ## API
 
