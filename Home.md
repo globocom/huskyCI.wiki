@@ -1,13 +1,13 @@
 # Welcome to the huskyCI wiki!
 
-* [huskyCI Architecture](huskyCI-Architecture)
-* [Entities: Data Model](entities-data-model)
-* [How does huskyCI work?](How-does-huskyCI-work)
+* [huskyCI Architecture](https://github.com/globocom/huskyci/wiki/huskyCI-Architecture)
+* [Entities: Data Model](https://github.com/globocom/huskyci/wiki/Entities:-Data-Model)
+* [How does huskyCI work?](https://github.com/globocom/huskyci/wiki/How-does-huskyCI-work%3F)
 
 ## API
 
-* [Routes](api-routes)
-* [Environment variables](api-env-var)
+* [Routes](https://github.com/globocom/huskyci/wiki/API-Routes)
+* [Environment variables](https://github.com/globocom/huskyci/wiki/API-Environment-Variables)
 * [How can I add new security tests?](how-add-new-security-tests)
 
 ## CLI
