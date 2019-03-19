@@ -22,6 +22,7 @@
 ***
 - For cluster:
 
+* **DOCKER_HOST**: Main Docker API host address (temp configuration)
 * **DOCKER_HOSTS_LIST**: Comma-separated list of hosts with docker API exposed to huskCI API
 * **DOCKER_API_PORT**: Port used to connect to API at docker hosts (default 2376)
 * **DOCKER_HOSTS_CERT**: Path to certificate file (default: cert.pem)
