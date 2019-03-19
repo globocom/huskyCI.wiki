@@ -37,3 +37,12 @@
 ***
 - For repositories:
 * **GIT_PRIVATE_SSH_KEY**: Private key used to clone authenticated git repositories
+
+***
+- For client:
+
+* **HUSKYCI_REPO_URL** : Repository to be checked - If GIT_PRIVATE_SSH_KEY is set, use `git@github.com:globocom/huskyci.git`, otherwise: `https://github.com/globocom/huskyci.git` 
+* **HUSKYCI_GRAYLOG_PROTO**: Protocol used to send events to graylog (`tcp` or `udp`)
+* **HUSKYCI_APP_NAME** or **GELF_APP_NAME**: App name used for logging
+* **HUSKYCI_TAGS** or **GELF_TAGS**: Tags sent on GELF
+* **HUSKYCI_DEV**: When this env-var is true, log is printed at stdout and not sent to graylog server(default is true)
