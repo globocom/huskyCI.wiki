@@ -17,7 +17,7 @@ By adding this simple stage, requests will be made to huskyCI API and it will st
 
 ## What is this huskyCI Client all about?
 
-Well, actually [huskyCI Client][huskyCI Client] is just a binary built in Golang that performs the proper requests to huskyCI API, waits security tests finish and inteprets the results by returning errors (if vulnerabilities are found) or not:
+Well, actually huskyCI Client is just a binary built in Golang that performs the proper requests to huskyCI API, waits security tests finish and interprets the results by returning errors (if vulnerabilities are found) or not:
 
 ```
 $ ./huskyci-client
