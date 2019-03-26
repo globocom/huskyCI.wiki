@@ -27,5 +27,8 @@
 
 * [Preparing environment to code huskyCI](dev-prepare-env)
 
+## Deployment
+
+* [How to install huskyCI in my organization?](deploy-install)
 
 
