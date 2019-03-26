@@ -29,6 +29,6 @@
 
 ## Deployment
 
-* [How to install huskyCI in my organization?](deploy-install)
+* [How to install huskyCI in my organization?](https://github.com/globocom/huskyCI/wiki/How-to-install-huskyCI-in-my-organization%3F)
 
 
