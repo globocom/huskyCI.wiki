@@ -1,0 +1,133 @@
+## MongoDB 
+
+Set up a MongoDB using your desired OS/configuration (preferably secure 🐼).
+
+## Docker API (CentOS instructions)
+
+#### Install docker API:
+
+Install `docker-engine`:
+```sh
+yum install docker-engine
+```
+Create a docker servide folder:
+```sh
+mkdir /etc/systemd/system/docker.service.d
+```
+Set these configuration into override.conf:
+```sh
+vim /etc/systemd/system/docker.service.d/override.conf
+```
+Add this content:
+```
+[Service]
+ExecStart=
+ExecStart=/usr/bin/dockerd -H fd:// -H tcp://0.0.0.0:2376
+```
+Reload daemon:
+```sh 
+systemctl daemon-reload
+```
+Restart docker:
+```sh
+systemctl restart docker.service
+```
+Test docker API locally:
+```sh
+curl localhost:2376/v1.24/version
+```
+---
+#### Securing your Docker API (recommended 🐼):
+
+Download `create-certs.sh` script from huskyCI:
+```sh
+wget https://raw.githubusercontent.com/globocom/huskyCI/master/deployments/scripts/create-certs.sh
+```
+Create certificates folder:
+```
+mkdir /data/certs && cd /data/certs
+```
+Set environment variable for certificates information:
+```
+echo 'export CERT_PASSPHRASE="mypassword$RANDOM"' > .env
+echo 'export CERT_DOCKER_API_HOST="address.dockerapi.com"' >> .env
+echo 'export CERT_HUSKYCI_HOST="address.huskyci.com"' >> .env
+```
+```
+. .env
+```
+
+Create CA certificate: 
+```sh
+./create-certs.sh -m ca -pw $CERT_PASSPHRASE -t . -e 900
+```
+Create docker API server certificate:
+```
+./create-certs.sh -m server -h $CERT_DOCKER_API_HOST -pw $CERT_PASSPHRASE -t . -e 365
+```
+Create docker API client certificate:
+```
+./create-certs.sh -m server -h $CERT_HUSKYCI_HOST -pw $CERT_PASSPHRASE -t . -e 365
+```
+Update override.conf configuration:
+```
+vim /etc/systemd/system/docker.service.d/override.conf
+```
+Add this new content:
+```
+[Service]
+ExecStart=
+ExecStart=/usr/bin/dockerd --tlsverify --tlscacert=/data/certs/ca.pem --tlscert=/data/certs/server-cert.pem --tlskey=/data/certs/server-key.pem -H fd:// -H tcp://0.0.0.0:2376
+```
+Reload daemon:
+```
+systemctl daemon-reload
+```
+Restart docker:
+```
+systemctl restart docker.service
+```
+Test secure docker API locally:
+```sh
+curl localhost:2376/v1.24/version --cert /data/client-cert.pem --key /data/client-key.pem --cacert /data/ca.pem
+```
+You need now to save `ca.pem`, `client-key.pem` and `client-cert.pem` to be used in huskyCI host so it can connects to docker API securely! 🔒
+
+## huskyCI API ([tsuru](https://github.com/tsuru/tsuru) PaaS instructions)
+
+Go to huskyCI folder:
+```
+cd $GOPATH/src/github.com/globocom/huskyCI
+```
+Copy certificates generated into `api` folder:
+```
+cp $MYCERTFOLDER/{ca.pem,client-key.pem,client-cert.pem} api/
+```
+Build huskyCI:
+```
+make build
+```
+Create a new tsuru app:
+```
+tsuru app-create huskyCI go 
+```
+Set all environment variables needed ([complete list](https://github.com/globocom/huskyci/wiki/API-Environment-Variables)):
+```
+tsuru env-set MONGO_HOST=urlto.mongo.com -p
+```
+Create a `Procfile` to tell tsuru how to start the app:
+```
+echo 'web: ./huskyci' > Procfile
+``` 
+
+If you want huskyCI to use HTTPS, generate `api-tls-cert.pem` and `api-tls-key.pem` before deploying. Also you should set `HUSKY_API_ENABLE_HTTPS` environment variable to `true`. 
+
+Deploy huskyCI in tsuru (HTTP):
+```
+tsuru app-deploy -a huskyCI api/huskyci api/ca.pem api/cert.pem api/key.pem api/config.yaml Procfile
+```
+
+Deploy huskyCI in tsuru (HTTPS enabled):
+```
+tsuru app-deploy -a huskyCI api/huskyci api/ca.pem api/cert.pem api/key.pem api/api-tls-cert.pem api/api-tls-key.pem api/config.yaml Procfile
+```
