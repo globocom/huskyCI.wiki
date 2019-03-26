@@ -103,6 +103,13 @@ Copy certificates generated into `api` folder:
 ```
 cp $MYCERTFOLDER/{ca.pem,client-key.pem,client-cert.pem} api/
 ```
+Rename `client-key.pem` and `client-cert.pem` so huskyCI can read the right files when deploying: 
+```
+mv client-key.pem key.pem
+```
+```
+mv client-cert.pem cert.pem
+```
 Build huskyCI:
 ```
 make build
