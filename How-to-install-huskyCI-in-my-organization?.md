@@ -115,10 +115,6 @@ Set all environment variables needed ([complete list](https://github.com/globoco
 ```
 tsuru env-set MONGO_HOST=urlto.mongo.com -p
 ```
-Create a `Procfile` to tell tsuru how to start the app:
-```
-echo 'web: ./huskyci' > Procfile
-``` 
 
 If you want huskyCI to use HTTPS, generate `api-tls-cert.pem` and `api-tls-key.pem` before deploying. Also you should set `HUSKY_API_ENABLE_HTTPS` environment variable to `true`. 
 
