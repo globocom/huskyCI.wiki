@@ -130,7 +130,22 @@ Deploy huskyCI in tsuru (HTTP):
 tsuru app-deploy -a huskyCI api/huskyci api/ca.pem api/cert.pem api/key.pem api/config.yaml Procfile
 ```
 
-Deploy huskyCI in tsuru (HTTPS enabled):
+Deploy huskyCI in Tsuru (HTTPS enabled):
 ```
 tsuru app-deploy -a huskyCI api/huskyci api/ca.pem api/cert.pem api/key.pem api/api-tls-cert.pem api/api-tls-key.pem api/config.yaml Procfile
+```
+
+## huskyCI Client ([tsuru](https://github.com/tsuru/tsuru) PaaS instructions)
+
+Build client locally: 
+```sh
+make build-client
+```
+Create a static Tsuru app: 
+```sh
+tsuru app-create huskyCI-client static 
+```
+Deploy huskyCI client in Tsuru:
+```sh
+tsuru app-deploy -a huskyCI-client huskyci-client
 ```
