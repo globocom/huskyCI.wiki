@@ -137,9 +137,9 @@ tsuru app-deploy -a huskyCI api/huskyci api/ca.pem api/cert.pem api/key.pem api/
 
 ## huskyCI Client ([tsuru](https://github.com/tsuru/tsuru) PaaS instructions)
 
-Build client locally: 
+Build client locally (linux binary): 
 ```sh
-make build-client
+make build-client-linux
 ```
 Create a static Tsuru app: 
 ```sh
