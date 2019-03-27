@@ -149,3 +149,25 @@ Deploy huskyCI client in Tsuru:
 ```sh
 tsuru app-deploy -a huskyCI-client huskyci-client
 ```
+
+## Developer's CI
+
+Ask kindly 🐼 your development team to add a new stage into their project's CI (`.gitlab-ci.yml` example):
+```yml
+
+stages:
+  - huskyCI
+
+huskyCI:
+    stage: huskyCI
+    variables:
+        HUSKYCI_CLIENT_URL: http://urlto.huskyci-client
+        HUSKYCI_API: http://urlto.huskyci-API
+        HUSKYCI_REPO_URL: gitlab@gitlab.YOURORG.com:$CI_PROJECT_PATH.git
+        HUSKYCI_REPO_BRANCH: $CI_COMMIT_REF_NAME
+        HUSKY_API_ENABLE_HTTPS: "false"
+    script:
+        - wget $HUSKYCI_CLIENT_URL/huskyci-client
+        - chmod +x huskyci-client
+        - ./huskyci-client
+``` 
