@@ -2,7 +2,7 @@
 
 Set up a MongoDB using your desired OS/configuration (preferably secure 🐼).
 
-## Docker API (CentOS instructions)
+## huskyCI Docker API (CentOS instructions)
 
 #### Install docker API:
 
@@ -93,6 +93,27 @@ curl localhost:2376/v1.24/version --cert /data/client-cert.pem --key /data/clien
 ```
 You need now to save `ca.pem`, `client-key.pem` and `client-cert.pem` to be used in huskyCI host so it can connects to docker API securely! 🔒
 
+#### Pulling images
+After setting up huskyCI Docker API, you can pull [huskyCI images](https://hub.docker.com/u/huskyci) into this host or let huskyCI do this automatically when receiving first requests (may take some time). If you prefer the first strategy, use the following commands:
+```
+docker pull huskyci/enry
+```
+```
+docker pull huskyci/bandit
+```
+```
+docker pull huskyci/safety
+```
+```
+docker pull huskyci/brakeman
+```
+```
+docker pull huskyci/gosec
+```
+```
+docker pull huskyci/retirejs
+```
+
 ## huskyCI API ([tsuru](https://github.com/tsuru/tsuru) PaaS instructions)
 
 Go to huskyCI folder:
@@ -114,7 +135,7 @@ Build huskyCI:
 ```
 make build
 ```
-Create a new tsuru app:
+Create a new Tsuru app:
 ```
 tsuru app-create huskyCI go 
 ```
