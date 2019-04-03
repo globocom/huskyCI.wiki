@@ -2,44 +2,50 @@
 
 #### Logging:
 
-* **HUSKYCI_GRAYLOG_ADDR** or **GELF_GRAYLOG_SERVER**: Address for graylog server (example: 192.0.2.10:12001)
-* **HUSKYCI_GRAYLOG_PROTO**: Protocol used to send events to graylog (`tcp` or `udp`)
-* **HUSKYCI_APP_NAME** or **GELF_APP_NAME**: App name used for logging
-* **HUSKYCI_TAGS** or **GELF_TAGS**: Tags sent on GELF
-* **HUSKYCI_DEV**: When this env-var is true, log is printed at stdout and not sent to graylog server(default is true)
+| Name | Description | Example(s) | Required | Default |
+| --- | --- | --- | --- | --- |
+| HUSKYCI_GRAYLOG_ADDR | Graylog server address | `10.10.10.11:12001` | no | |
+| HUSKYCI_GRAYLOG_PROTO | Protocol used to send events to graylog | `tcp` or `udp` | no | |
+| HUSKYCI_LOGGING_GRAYLOG_APP_NAME | App name used for logging | `huskyCI` | no | |
+| HUSKYCI_LOGGING_GRAYLOG_TAGS | Tag to be sent on GLEF | `huskyCI` | no | |
+| HUSKYCI_LOGGING_GRAYLOG_DEV | If set to true, log is printed to STDOUT and not sent to Graylog | `true` or `false` | no | `true` |
 
 #### Database:
 
-* **MONGO_HOST**: Host to API connect
-* **MONGO_PORT**: Database port (default 27017)
-* **MONGO_TIMEOUT**: Database connection timeout (default 60s)
-* **MONGO_DATABASE_NAME**: Database name
-* **MONGO_DATABASE_USERNAME**: Username used to authenticate at database
-* **MONGO_DATABASE_PASSWORD**: Password used to authenticate at database
+| Name | Description | Example(s) | Required | Default
+| --- | --- | --- | --- | --- |
+| HUSKYCI_DATABASE_MONGO_ADDR | MongoDB server address | `10.10.10.12` | yes | |
+| HUSKYCI_DATABASE_MONGO_DBNAME | MongoDB database name | `huskyCI-DB-123` | yes | |
+| HUSKYCI_DATABASE_MONGO_DBUSERNAME | MongoDB database username | `huskyCI-User-123` | yes | |
+| HUSKYCI_DATABASE_MONGO_DBPASSWORD | MongoDB database password | `1w1lln0tU53th15p455w0rd` | yes | |
+| HUSKYCI_DATABASE_MONGO_PORT | MongoDB port used | `3001` | no | `27017` |
+| HUSKYCI_DATABASE_MONGO_TIMEOUT | MongoDB connection timeout | `120` | no | `60` |
 
-#### Cluster:
+#### Docker API:
 
-* **DOCKER_HOST**: Main Docker API host address (temp configuration)
-* **DOCKER_HOSTS_LIST**: Comma-separated list of hosts with docker API exposed to huskCI API
-* **DOCKER_API_PORT**: Port used to connect to API at docker hosts (default 2376)
-* **DOCKER_HOSTS_CERT**: Path to certificate file (default: cert.pem)
-* **DOCKER_HOSTS_KEY**: Path to private key associated to certificate (default: key.pem)
-* **DOCKER_CERT_PATH**: Path with certificates
-* **DOCKER_TLS_VERIFY**: Boolean to verify TLS certificates at docker hosts
+| Name | Description | Example(s) | Required | Default
+| --- | --- | --- | --- | --- |
+| HUSKYCI_DOCKERAPI_ADDR | Docker API host address | `10.10.10.13` | yes | |
+| HUSKYCI_DOCKERAPI_CERT_PATH | Path which contains certificates generated | `/go/src/github.com/globocom/huskyCI/` | yes | |
+| HUSKYCI_DOCKERAPI_CERT_KEY | Path which contains the private key associated to certificate | `/go/src/github.com/globocom/huskyCI/key.pem` | yes | |
+| HUSKYCI_DOCKERAPI_CERT_FILE | Path which contains the  certificate file | `/go/src/github.com/globocom/huskyCI/cert.pem` | yes | |
+| HUSKYCI_DOCKERAPI_PORT | Docker API port | `3003` | no | `2376` |
+| HUSKYCI_DOCKERAPI_TLS_VERIFY | Boolean to verify TLS certificates at Docker API host | `true` | no | `true` |
 
-#### Running:
+#### huskyCI API:
 
-* **HUSKY_API_PORT**: App port used to listen requests (default 9999)
-* **HUSKY_API_ENABLE_HTTPS**: Bool to initiate huskyCI API using TLS (default true)
+| Name | Description | Example(s) | Required | Default
+| --- | --- | --- | --- | --- |
+| HUSKYCI_API_PORT | App port used to listen requests | `3001` | no | `8888` |
+| HUSKYCI_API_ENABLE_HTTPS | Bool to initiate huskyCI API using TLS | `true` or `false` | no | `false` |
+| HUSKYCI_API_GIT_PRIVATE_SSH_KEY | Private key used to clone authenticated git repositories | `----BEGIN RSA PRIVATE KEY----- ....` | no |  |
 
-#### Repositories: 
+#### huskyCI Client (to be set inside CI container):
 
-* **GIT_PRIVATE_SSH_KEY**: Private key used to clone authenticated git repositories
-
-#### Client:
-
-* **HUSKYCI_REPO_URL** : Repository to be checked - If GIT_PRIVATE_SSH_KEY is set, use `git@github.com:globocom/huskyci.git`, otherwise: `https://github.com/globocom/huskyci.git` 
-* **HUSKYCI_GRAYLOG_PROTO**: Protocol used to send events to graylog (`tcp` or `udp`)
-* **HUSKYCI_APP_NAME** or **GELF_APP_NAME**: App name used for logging
-* **HUSKYCI_TAGS** or **GELF_TAGS**: Tags sent on GELF
-* **HUSKYCI_DEV**: When this env-var is true, log is printed at stdout and not sent to graylog server(default is true)
+| Name | Description | Example(s) | Required | Default
+| --- | --- | --- | --- | --- |
+| HUSKYCI_CLIENT_API_ADDR | huskyCI API address | `http://10.10.10.14` | yes | |
+| HUSKYCI_CLIENT_REPO_URL | Repository to be checked | `git@github.com:globocom/huskyci.git` (if HUSKYCI_API_GIT_PRIVATE_SSH_KEY enabled) or `https://github.com/globocom/huskyci.git` otherwise | yes | |
+| HUSKYCI_CLIENT_REPO_BRANCH | Check current branch to be checked | `$CI_COMMIT_REF_NAME` (gitlabCI) | yes | |
+| HUSKYCI_CLIENT_DOWNLOAD_ADDR | Addres where huskyCI client is hosted | `http://10.10.10.15` (gitlabCI) | yes | |
+| HUSKYCI_CLIENT_API_USE_HTTPS | Set this boolean if huskyCI is using TLS | `true` or `false` | no | false |
