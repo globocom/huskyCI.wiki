@@ -1,4 +1,4 @@
-# Environment variables
+# Complete List
 
 #### Logging:
 
@@ -14,10 +14,10 @@
 
 | Name | Description | Example(s) | Required | Default
 | --- | --- | --- | --- | --- |
-| HUSKYCI_DATABASE_MONGO_ADDR | MongoDB server address | `10.10.10.12` | yes | |
-| HUSKYCI_DATABASE_MONGO_DBNAME | MongoDB database name | `huskyCI-DB-123` | yes | |
-| HUSKYCI_DATABASE_MONGO_DBUSERNAME | MongoDB database username | `huskyCI-User-123` | yes | |
-| HUSKYCI_DATABASE_MONGO_DBPASSWORD | MongoDB database password | `1w1lln0tU53th15p455w0rd` | yes | |
+| **HUSKYCI_DATABASE_MONGO_ADDR** | MongoDB server address | `10.10.10.12` | yes | |
+| **HUSKYCI_DATABASE_MONGO_DBNAME** | MongoDB database name | `huskyCI-DB-123` | yes | |
+| **HUSKYCI_DATABASE_MONGO_DBUSERNAME** | MongoDB database username | `huskyCI-User-123` | yes | |
+| **HUSKYCI_DATABASE_MONGO_DBPASSWORD** | MongoDB database password | `1w1lln0tU53th15p455w0rd` | yes | |
 | HUSKYCI_DATABASE_MONGO_PORT | MongoDB port used | `3001` | no | `27017` |
 | HUSKYCI_DATABASE_MONGO_TIMEOUT | MongoDB connection timeout | `120` | no | `60` |
 
@@ -25,10 +25,10 @@
 
 | Name | Description | Example(s) | Required | Default
 | --- | --- | --- | --- | --- |
-| HUSKYCI_DOCKERAPI_ADDR | Docker API host address | `10.10.10.13` | yes | |
-| HUSKYCI_DOCKERAPI_CERT_PATH | Path which contains certificates generated | `/go/src/github.com/globocom/huskyCI/` | yes | |
-| HUSKYCI_DOCKERAPI_CERT_KEY | Path which contains the private key associated to certificate | `/go/src/github.com/globocom/huskyCI/key.pem` | yes | |
-| HUSKYCI_DOCKERAPI_CERT_FILE | Path which contains the  certificate file | `/go/src/github.com/globocom/huskyCI/cert.pem` | yes | |
+| **HUSKYCI_DOCKERAPI_ADDR** | Docker API host address | `10.10.10.13` | yes | |
+| **HUSKYCI_DOCKERAPI_CERT_PATH** | Path which contains certificates generated | `/go/src/github.com/globocom/huskyCI/` | yes | |
+| **HUSKYCI_DOCKERAPI_CERT_KEY** | Path which contains the private key associated to certificate | `/go/src/github.com/globocom/huskyCI/key.pem` | yes | |
+| **HUSKYCI_DOCKERAPI_CERT_FILE** | Path which contains the  certificate file | `/go/src/github.com/globocom/huskyCI/cert.pem` | yes | |
 | HUSKYCI_DOCKERAPI_PORT | Docker API port | `3003` | no | `2376` |
 | HUSKYCI_DOCKERAPI_TLS_VERIFY | Boolean to verify TLS certificates at Docker API host | `true` | no | `true` |
 
@@ -44,8 +44,8 @@
 
 | Name | Description | Example(s) | Required | Default
 | --- | --- | --- | --- | --- |
-| HUSKYCI_CLIENT_API_ADDR | huskyCI API address | `http://10.10.10.14` | yes | |
-| HUSKYCI_CLIENT_REPO_URL | Repository to be checked | `git@github.com:globocom/huskyci.git` (if HUSKYCI_API_GIT_PRIVATE_SSH_KEY enabled) or `https://github.com/globocom/huskyci.git` otherwise | yes | |
-| HUSKYCI_CLIENT_REPO_BRANCH | Check current branch to be checked | `$CI_COMMIT_REF_NAME` (gitlabCI) | yes | |
-| HUSKYCI_CLIENT_DOWNLOAD_ADDR | Addres where huskyCI client is hosted | `http://10.10.10.15` (gitlabCI) | yes | |
-| HUSKYCI_CLIENT_API_USE_HTTPS | Set this boolean if huskyCI is using TLS | `true` or `false` | no | false |
+| **HUSKYCI_CLIENT_API_ADDR** | huskyCI API address | `http://10.10.10.14` | yes | |
+| **HUSKYCI_CLIENT_REPO_URL** | Repository to be checked | `git@github.com:globocom/huskyci.git` (if HUSKYCI_API_GIT_PRIVATE_SSH_KEY enabled) or `https://github.com/globocom/huskyci.git` otherwise | yes | |
+| **HUSKYCI_CLIENT_REPO_BRANCH** | Check current branch to be checked | `$CI_COMMIT_REF_NAME` (gitlabCI) | yes | |
+| **HUSKYCI_CLIENT_DOWNLOAD_ADDR** | Addres where huskyCI client is hosted | `http://10.10.10.15` (gitlabCI) | yes | |
+| **HUSKYCI_CLIENT_API_USE_HTTPS** | Set this boolean if huskyCI is using TLS | `true` or `false` | no | false |
