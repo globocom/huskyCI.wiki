@@ -20,6 +20,7 @@
 | **HUSKYCI_DATABASE_MONGO_DBPASSWORD** | MongoDB database password | `1w1lln0tU53th15p455w0rd` | yes | |
 | HUSKYCI_DATABASE_MONGO_PORT | MongoDB port used | `3001` | no | `27017` |
 | HUSKYCI_DATABASE_MONGO_TIMEOUT | MongoDB connection timeout | `120` | no | `60` |
+| HUSKYCI_DATABASE_MONGO_POOL_LIMIT_IN_SECONDS | MongoDB pool limit in seconds | `3000` | no | `1000` |
 
 #### Docker API:
 
