@@ -7,7 +7,7 @@
 | HUSKYCI_LOGGING_GRAYLOG_ADDR | Graylog server address | `10.10.10.11:12001` | no | |
 | HUSKYCI_LOGGING_GRAYLOG_PROTO | Protocol used to send events to graylog | `tcp` or `udp` | no | |
 | HUSKYCI_LOGGING_GRAYLOG_APP_NAME | App name used for logging | `huskyCI` | no | |
-| HUSKYCI_LOGGING_GRAYLOG_TAGS | Tag to be sent on GLEF | `huskyCI` | no | |
+| HUSKYCI_LOGGING_GRAYLOG_TAG | Tag to be sent on GLEF | `huskyCI` | no | |
 | HUSKYCI_LOGGING_GRAYLOG_DEV | If set to true, log is printed to STDOUT and not sent to Graylog | `true` or `false` | no | `true` |
 
 #### Database:
