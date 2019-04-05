@@ -49,5 +49,4 @@
 | **HUSKYCI_CLIENT_API_ADDR** | huskyCI API address | `http://10.10.10.14` | yes | |
 | **HUSKYCI_CLIENT_REPO_URL** | Repository to be checked | `git@github.com:globocom/huskyci.git` (if HUSKYCI_API_GIT_PRIVATE_SSH_KEY enabled) or `https://github.com/globocom/huskyci.git` otherwise | yes | |
 | **HUSKYCI_CLIENT_REPO_BRANCH** | Check current branch to be checked | `$CI_COMMIT_REF_NAME` (gitlabCI) | yes | |
-| **HUSKYCI_CLIENT_DOWNLOAD_ADDR** | Addres where huskyCI client is hosted | `http://10.10.10.15` | yes | |
 | **HUSKYCI_CLIENT_API_USE_HTTPS** | Set this boolean if huskyCI is using TLS | `true` or `false` | no | false |
