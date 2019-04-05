@@ -28,9 +28,9 @@
 | --- | --- | --- | --- | --- |
 | **HUSKYCI_DOCKERAPI_ADDR** | Docker API host address | `10.10.10.13` | yes | |
 | **HUSKYCI_DOCKERAPI_CERT_PATH** | Path which contains certificates generated | `/go/src/github.com/globocom/huskyCI/` | yes | |
-| **HUSKYCI_DOCKERAPI_CERT_KEY** | Path which contains the private key associated to certificate | `/go/src/github.com/globocom/huskyCI/key.pem` | yes | |
 | **HUSKYCI_DOCKERAPI_CERT_FILE** | Path which contains the  certificate file | `/go/src/github.com/globocom/huskyCI/cert.pem` | yes | |
-| **HUSKYCI_DOCKERAPI_CERT_CA** | Path which contains the CA file | `/go/src/github.com/globocom/huskyCI/ca.pem` | yes | |
+| **HUSKYCI_DOCKERAPI_CERT_KEY** | Path which contains the private key associated to certificate | `/go/src/github.com/globocom/huskyCI/key.pem` | yes | |
+| **HUSKYCI_DOCKERAPI_CERT_CA** | Path which contains the CA file | `/go/src/github.com/globocom/huskyCI/ca.pem` | no | |
 | HUSKYCI_DOCKERAPI_PORT | Docker API port | `3003` | no | `2376` |
 | HUSKYCI_DOCKERAPI_TLS_VERIFY | Boolean to verify TLS certificates at Docker API host | `true` | no | `true` |
 
