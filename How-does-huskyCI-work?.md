@@ -43,23 +43,3 @@ $ ./huskyci-client
 exit status 1
 ```
 
-#### Starting a new analysis:
-
-Use the following curl command to manually start a new analysis:
-
-```
-curl -s -H "Content-Type: application/json" -d '{"repositoryURL":"https://github.com/tsuru/cst.git","repositoryBranch":"master"}' http://localhost:8888/husky
-```
-
-Result:
-
-```
-{"RID":"8L85jTJgtuN7o7pRi3sUQ3R4KuCjRcP9","details":"Request received.","result":"ok"}
-```
-
-#### Checking analysis status:
-
-Use the following curl command now to manually check the results of the analysis:
-
-```
-curl -s localhost:8888/husky/8L85jTJgtuN7o7pRi3sUQ3R4KuCjRcP9
