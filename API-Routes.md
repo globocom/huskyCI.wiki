@@ -3,10 +3,10 @@ Healthcheck:
 * [`GET /healthcheck`](#gethealthcheck) : returns API health status
 
 Version:
-* [`GET /version`](#getversion) : returns API health status
+* [`GET /version`](#getversion) : returns API version
 
 Analysis:
-* [`GET /analysis/:id`](#getanalysisid) : gets an user's public information given a `username`
+* [`GET /analysis/:id`](#getanalysisid) : gets an analysis given its `id` (RID)
 * [`POST /analysis`](#postanalysis) : creates a new analysis
 
 SecurityTest:
