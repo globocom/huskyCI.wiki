@@ -9,11 +9,11 @@ Analysis:
 * [`GET /analysis/:id`](#getanalysisid) : gets an user's public information given a `username`
 * [`POST /analysis`](#postanalysis) : creates a new analysis
 
+SecurityTest:
+* [`POST /securitytest`](#postsecuritytest) : creates a new security test
+
 Repository:
 * [`POST /repository`](#postrepository) : creates a new repository
-
-SecurityTest:
-* [`POST /securitytest`](#postsecuritytest) : creates a new security Test
 
 ---
 
@@ -158,6 +158,102 @@ curl -i localhost:8888/analysis/Kdqhj41KwQBhQkkq9vc89DgnlX57Dnpm
 404 Not Found
 ```
 {"error":"analysis not found","success":false}
+```
+
+500 Internal Server Error
+```
+{"error":"internal error","success":false}
+```
+
+[^](#top)
+
+---
+
+<a name="postanalysis"></a>
+#### POST /analysis
+```sh
+curl -i -H "Content-Type: application/json" -d '{"repositoryURL":"https://github.com/globocom/huskyCI.git","repositoryBranch":"master"}' http://localhost:8888/analysis
+```
+
+201 Created
+```
+{"error":"none","success":true}
+```
+
+400 Bad Request
+```
+{"error":"invalid repository JSON","success":false}
+```
+```
+{"error":"invalid repository URL","success":false}
+```
+```
+{"error":"invalid repository branch","success":false}
+```
+
+409 Conflict
+```
+{"error":"an analysis is already in place for this URL and branch","success":false}
+```
+
+500 Internal Server Error
+```
+{"error":"internal error","success":false}
+```
+
+[^](#top)
+
+---
+
+<a name="postsecuritytest"></a>
+#### POST /securitytest
+```sh
+curl -i -H "Content-Type: application/json" -d '{"name":"newSecTest", "image":"huskyci/new","cmd":"whoami", "language":"JavaScript", "default":true, "timeOutSecods":60}' http://localhost:8888/securitytest
+```
+
+201 Created
+```
+{"error":"none","success":true}
+```
+
+400 Bad Request
+```
+{"error":"invalid security test JSON","success":false}
+```
+
+409 Conflict
+```
+{"error":"this security test is already registered","success":false}
+```
+
+500 Internal Server Error
+```
+{"error":"internal error","success":false}
+```
+
+[^](#top)
+
+---
+
+<a name="postrepository"></a>
+#### POST /repository
+```sh
+curl -i -H "Content-Type: application/json" -d '{"repositoryURL":"https://github.com/globocom/huskyCI2", "repositoryBranch":"master"}' http://localhost:8888/repository
+```
+
+201 Created
+```
+{"error":"none","success":true}
+```
+
+400 Bad Request
+```
+{"error":"invalid repository JSON","success":false}
+```
+
+409 Conflict
+```
+{"error":"this repository is already registered","success":false}
 ```
 
 500 Internal Server Error
