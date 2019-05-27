@@ -39,19 +39,19 @@ curl localhost:2376/v1.24/version
 ---
 #### Securing your Docker API (recommended 🐼):
 
-Download `create-certs.sh` script from huskyCI:
-```sh
-wget https://raw.githubusercontent.com/globocom/huskyCI/master/deployments/scripts/create-certs.sh
-```
 Create certificates folder:
 ```
 mkdir /data/certs && cd /data/certs
 ```
+Download `create-certs.sh` script from huskyCI:
+```sh
+wget https://raw.githubusercontent.com/globocom/huskyCI/master/deployments/scripts/create-certs.sh
+```
 Set environment variable for certificates information:
 ```
 echo 'export CERT_PASSPHRASE="mypassword$RANDOM"' > .env
-echo 'export CERT_DOCKER_API_HOST="address.dockerapi.com"' >> .env
-echo 'export CERT_HUSKYCI_HOST="address.huskyci.com"' >> .env
+echo 'export CERT_DOCKER_API_HOST="address.to.dockerapi.host"' >> .env
+echo 'export CERT_HUSKYCI_HOST="address.to.huskyci.host"' >> .env
 ```
 ```
 . .env
@@ -67,7 +67,7 @@ Create docker API server certificate:
 ```
 Create docker API client certificate:
 ```
-./create-certs.sh -m server -h $CERT_HUSKYCI_HOST -pw $CERT_PASSPHRASE -t . -e 365
+./create-certs.sh -m client -h $CERT_HUSKYCI_HOST -pw $CERT_PASSPHRASE -t . -e 365
 ```
 Update override.conf configuration:
 ```
@@ -144,7 +144,7 @@ Set all environment variables needed ([complete list](https://github.com/globoco
 tsuru env-set MONGO_HOST=urlto.mongo.com -p
 ```
 
-If you want huskyCI to use HTTPS, generate `api-tls-cert.pem` and `api-tls-key.pem` before deploying. Also you should set `HUSKY_API_ENABLE_HTTPS` environment variable to `true`. 
+If you want huskyCI to use HTTPS, generate `api-tls-cert.pem` and `api-tls-key.pem` before deploying. Also, you should set `HUSKY_API_ENABLE_HTTPS` environment variable to `true`. 
 
 Deploy huskyCI in tsuru (HTTP):
 ```
@@ -158,7 +158,7 @@ tsuru app-deploy -a huskyCI api/huskyci api/ca.pem api/cert.pem api/key.pem api/
 
 ## huskyCI Client ([tsuru](https://github.com/tsuru/tsuru) PaaS instructions)
 
-Build client locally (linux binary): 
+Build client locally (Linux binary): 
 ```sh
 make build-client-linux
 ```
