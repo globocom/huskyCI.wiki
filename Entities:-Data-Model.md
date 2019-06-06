@@ -32,7 +32,7 @@ The params of a repository are:
 
 ## Security Tests
 
-Security tests are batch jobs that verify source code on code repository to find vulnerabilities. Each security test is a Dockerfile ou Docker Image with required tools to run static/dynamic analysis on source code.
+Security tests are batch jobs that verify source code on code repository to find vulnerabilities. Each security test is a Dockerfile or Docker Image with required tools to run static/dynamic analysis on source code.
 
 The params of a security test are:
 * **Name** - Security Test Name
