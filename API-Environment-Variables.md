@@ -28,9 +28,14 @@
 | --- | --- | --- | --- | --- |
 | **HUSKYCI_DOCKERAPI_ADDR** | Docker API host address | `10.10.10.13` | yes | |
 | **HUSKYCI_DOCKERAPI_CERT_PATH** | Path which contains certificates generated | `/go/src/github.com/globocom/huskyCI/` | yes | |
-| **HUSKYCI_DOCKERAPI_CERT_FILE** | Path which contains the  certificate file | `/go/src/github.com/globocom/huskyCI/cert.pem` | yes | |
+| **HUSKYCI_DOCKERAPI_CERT_FILE** | Path which contains the certificate file | `/go/src/github.com/globocom/huskyCI/cert.pem` | yes | |
 | **HUSKYCI_DOCKERAPI_CERT_KEY** | Path which contains the private key associated to certificate | `/go/src/github.com/globocom/huskyCI/key.pem` | yes | |
 | **HUSKYCI_DOCKERAPI_CERT_CA** | Path which contains the CA file | `/go/src/github.com/globocom/huskyCI/ca.pem` | no | |
+| HUSKYCI_DOCKERAPI_CERT_FILE_VALUE | Content of `cert.pem` certificate. To be used when deploying without the need to pass `cert.pem` as part of the command. | `-----BEGIN CERTIFICATE----- ... -----END CERTIFICATE-----` | no | |
+| HUSKYCI_DOCKERAPI_CERT_KEY_VALUE | Content of `key.pem` key. To be used when deploying without the need to pass `key.pem` as part of the command. | `-----BEGIN RSA PRIVATE KEY----- ... -----END RSA PRIVATE KEY-----` | no | |
+| HUSKYCI_DOCKERAPI_API_TLS_CERT_VALUE | Content of `api-tls-cert.pem` certificate. To be used when deploying without the need to pass `api-tls-cert.pem` as part of the command. | `-----BEGIN CERTIFICATE----- ... -----END CERTIFICATE-----` | no | |
+| HUSKYCI_DOCKERAPI_API_TLS_KEY_VALUE | Content of `api-tls-key.pem` key. To be used when deploying without the need to pass `api-tls-key.pem` as part of the command. | `-----BEGIN PRIVATE KEY----- ... -----END PRIVATE KEY-----` | no | |
+| HUSKYCI_DOCKERAPI_CERT_CA_VALUE | Content of `ca.pem` certificate. To be used when deploying without the need to pass `ca.pem` as part of the command. | `-----BEGIN CERTIFICATE----- ... -----END CERTIFICATE-----` | no | |
 | HUSKYCI_DOCKERAPI_PORT | Docker API port | `3003` | no | `2376` |
 | HUSKYCI_DOCKERAPI_TLS_VERIFY | Boolean to verify TLS certificates at Docker API host | `false` | no | `false` |
 
