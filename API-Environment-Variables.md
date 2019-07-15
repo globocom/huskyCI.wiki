@@ -55,4 +55,4 @@
 | **HUSKYCI_CLIENT_REPO_URL** | Repository to be checked | `git@github.com:globocom/huskyci.git` (if HUSKYCI_API_GIT_PRIVATE_SSH_KEY enabled) or `https://github.com/globocom/huskyci.git` otherwise | yes | |
 | **HUSKYCI_CLIENT_REPO_BRANCH** | Check current branch to be checked | `$CI_COMMIT_REF_NAME` (gitlabCI) | yes | |
 | **HUSKYCI_CLIENT_API_USE_HTTPS** | Set this boolean if huskyCI is using TLS | `true` or `false` | no | false |
-| **HUSKYCI_CLIENT_NPM_DEP_URL** | URL for other NPM dependencies libraries | https://example.com | no | |
+| **HUSKYCI_CLIENT_NPM_DEP_URL** | URL for other NPM dependencies libraries | https://artifactory.myorg.com/artifactory/api/npm/npm-repos| no | |
