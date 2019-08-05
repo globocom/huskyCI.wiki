@@ -113,6 +113,9 @@ docker pull huskyci/gosec
 ```
 docker pull huskyci/retirejs
 ```
+```
+docker pull huskyci/npmaudit
+```
 
 ## huskyCI API ([tsuru](https://github.com/tsuru/tsuru) PaaS instructions)
 
@@ -146,14 +149,23 @@ tsuru env-set MONGO_HOST=urlto.mongo.com -p
 
 If you want huskyCI to use HTTPS, generate `api-tls-cert.pem` and `api-tls-key.pem` before deploying. Also, you should set `HUSKY_API_ENABLE_HTTPS` environment variable to `true`. 
 
+If you've decided to use the Docker API secure method mentioned above, you need to set these environment variables with the commands below:
+```
+tsuru env-set -p -a <my-app's-name> HUSKYCI_DOCKERAPI_CERT_FILE_VALUE="$(cat /path/to/my/file)"
+tsuru env-set -p -a <my-app's-name> HUSKYCI_DOCKERAPI_CERT_KEY_VALUE ="$(cat /path/to/my/file)"
+tsuru env-set -p -a <my-app's-name> HUSKYCI_DOCKERAPI_CERT_CA_VALUE ="$(cat /path/to/my/file)"
+```
+
 Deploy huskyCI in tsuru (HTTP):
 ```
-tsuru app-deploy -a huskyCI api/huskyci api/ca.pem api/cert.pem api/key.pem api/config.yaml Procfile
+tsuru app-deploy -a huskyCI api/huskyci api/config.yaml Procfile
 ```
 
 Deploy huskyCI in Tsuru (HTTPS enabled):
 ```
-tsuru app-deploy -a huskyCI api/huskyci api/ca.pem api/cert.pem api/key.pem api/api-tls-cert.pem api/api-tls-key.pem api/config.yaml Procfile
+tsuru env-set -p -a <my-app's-name> HUSKYCI_DOCKERAPI_API_TLS_CERT_VALUE ="$(cat /path/to/my/file)"
+tsuru env-set -p -a <my-app's-name> HUSKYCI_DOCKERAPI_API_TLS_KEY_VALUE ="$(cat /path/to/my/file)"
+tsuru app-deploy -a huskyCI api/huskyci api/config.yaml Procfile
 ```
 
 ## huskyCI Client ([tsuru](https://github.com/tsuru/tsuru) PaaS instructions)
