@@ -89,7 +89,7 @@ systemctl restart docker.service
 ```
 Test secure docker API locally:
 ```sh
-curl localhost:2376/v1.24/version --cert /data/client-cert.pem --key /data/client-key.pem --cacert /data/ca.pem
+curl -k https://localhost:2376/v1.24/version --cert /data/certs/client-cert.pem --key /data/certs/client-key.pem --cacert /data/certs/ca.pem
 ```
 You need now to save `ca.pem`, `client-key.pem` and `client-cert.pem` to be used in huskyCI host so it can connects to docker API securely! 🔒
 
