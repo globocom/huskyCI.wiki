@@ -10,10 +10,6 @@
 * [Environment variables](https://github.com/globocom/huskyci/wiki/API-Environment-Variables)
 * [How can I add new security tests?](how-add-new-security-tests)
 
-## Development
-
-* [Preparing environment to code huskyCI](dev-prepare-env)
-
 ## Deployment
 
 * [How to install huskyCI in my organization?](https://github.com/globocom/huskyCI/wiki/How-to-install-huskyCI-in-my-organization%3F)
