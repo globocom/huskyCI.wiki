@@ -10,19 +10,6 @@
 * [Environment variables](https://github.com/globocom/huskyci/wiki/API-Environment-Variables)
 * [How can I add new security tests?](how-add-new-security-tests)
 
-## CLI
-
-* [Routes](cli-routes)
-* [Installation](cli-install)
-
-## WORKER
-
-* [Installation](worker-install)
-
-## UI
-
-* [How to run UI?](ui-how-to-run)
-
 ## Development
 
 * [Preparing environment to code huskyCI](dev-prepare-env)
