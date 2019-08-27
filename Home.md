@@ -8,7 +8,6 @@
 
 * [Routes](https://github.com/globocom/huskyci/wiki/API-Routes)
 * [Environment variables](https://github.com/globocom/huskyci/wiki/API-Environment-Variables)
-* [How can I add new security tests?](how-add-new-security-tests)
 
 ## Deployment
 
