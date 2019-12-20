@@ -1,16 +1,1 @@
-# Welcome to the huskyCI wiki!
-
-* [huskyCI Architecture](https://github.com/globocom/huskyci/wiki/huskyCI-Architecture)
-* [Entities: Data Model](https://github.com/globocom/huskyci/wiki/Entities:-Data-Model)
-* [How does huskyCI work?](https://github.com/globocom/huskyci/wiki/How-does-huskyCI-work%3F)
-
-## API
-
-* [Routes](https://github.com/globocom/huskyci/wiki/API-Routes)
-* [Environment variables](https://github.com/globocom/huskyci/wiki/API-Environment-Variables)
-
-## Deployment
-
-* [How to install huskyCI in my organization?](https://github.com/globocom/huskyCI/wiki/How-to-install-huskyCI-in-my-organization%3F)
-
-
+You can find the official huskyCI documentation [here](http://201.7.182.242/docs/quickstart/overview).
