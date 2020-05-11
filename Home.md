@@ -1,1 +1,1 @@
-You can find the official huskyCI documentation [here](http://201.7.182.242/docs/quickstart/overview).
+You can find the official huskyCI documentation [here](https://huskyci.opensource.globo.com/docs/quickstart/overview).
